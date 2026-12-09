@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Laxmi Engineering Centre | Since 1988 | Medak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-blue: #0056b3;
+      --cri-blue: #0066cc;
+      --accent-red: #d91c24;
+      --bright-yellow: #ffd200;
+      --dark-navy: #0a192f;
+      --light-bg: #f4f7fb;
+      --white: #ffffff;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --whatsapp-green: #25d366;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-dark);
+      background-color: var(--light-bg);
+      line-height: 1.6;
+    }
+
+    .telugu {
+      font-family: 'Noto Sans Telugu', sans-serif;
+    }
+
+    /* Top Trust Ticker */
+    .top-bar {
+      background: var(--accent-red);
+      color: var(--white);
+      padding: 8px 16px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-bar span.badge {
+      background: var(--bright-yellow);
+      color: #000;
+      padding: 2px 10px;
+      border-radius: 4px;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    /* Live Store Status & Running Timer Badge */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .timer-chip {
+      background: #0f172a;
+      color: var(--bright-yellow);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+      font-size: 0.78rem;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .status-open .status-dot {
+      background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.25);
+      animation: pulse 1.2s infinite;
+    }
+
+    .status-closed .status-dot {
+      background: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.65; }
+      100% { transform: scale(0.95); opacity: 1; }
+    }
+
+    /* Navbar */
+    header {
+      background: var(--white);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .brand .sub-brand {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary-blue);
+    }
+
+    .nav-cta {
+      background: var(--primary-blue);
+      color: var(--white) !important;
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .nav-cta:hover {
+      background: #004494;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #004699 0%, #0066cc 60%, #002b5e 100%);
+      color: var(--white);
+      padding: 50px 20px 65px;
+    }
+
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .since-pill {
+      display: inline-block;
+      background: var(--bright-yellow);
+      color: #111;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+
+    .hero .telugu-title {
+      font-size: 1.45rem;
+      color: var(--bright-yellow);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+
+    .fixed-price-banner {
+      background: var(--accent-red);
+      border: 3px solid var(--bright-yellow);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 26px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .fixed-price-banner h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--bright-yellow);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      line-height: 1.1;
+    }
+
+    .fixed-price-banner p {
+      color: var(--white);
+      font-weight: 700;
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-size: 0.98rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-yellow {
+      background: var(--bright-yellow);
+      color: #000;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp-green);
+      color: #fff;
+    }
+
+    .hero-image-card {
+      background: var(--white);
+      padding: 10px;
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .hero-image-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .image-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 6px 4px;
+      color: var(--text-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      max-width: 1140px;
+      margin: -32px auto 40px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .trust-grid {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 24px;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .trust-item h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+      margin-bottom: 4px;
+    }
+
+    .trust-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-header span {
+      color: var(--accent-red);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--dark-navy);
+      margin-top: 4px;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 50px;
+      border: 2px solid #cbd5e1;
+      background: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-dark);
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary-blue);
+      border-color: var(--primary-blue);
+      color: var(--white);
+    }
+
+    /* Product Cards */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid var(--primary-blue);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .cat-tag {
+      background: #e0f2fe;
+      color: var(--primary-blue);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .fixed-tag {
+      background: #fef9c3;
+      color: #854d0e;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .product-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--dark-navy);
+    }
+
+    .product-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .inquire-btn {
+      width: 100%;
+      padding: 10px;
+      background: var(--dark-navy);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .inquire-btn:hover {
+      background: var(--primary-blue);
+    }
+
+    /* Why Fixed Price Banner */
+    .policy-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+      border-left: 8px solid var(--accent-red);
+    }
+
+    .policy-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .policy-list li {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+    }
+
+    .check-circle {
+      background: #dcfce7;
+      color: #166534;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Contact & Inquiry Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .contact-card,
+    .form-card {
+      background: var(--white);
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .info-block {
+      margin-bottom: 18px;
+    }
+
+    .info-block strong {
+      display: block;
+      color: var(--primary-blue);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Running Countdown Box */
+    .countdown-box {
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-left: 5px solid var(--bright-yellow);
+    }
+
+    .countdown-box .cd-label {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .countdown-box .cd-time {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--bright-yellow);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 0.92rem;
+    }
+
+    .hours-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .hours-table tr.today-row {
+      background: #eff6ff;
+      font-weight: 800;
+      color: var(--primary-blue);
+    }
+
+    .closed-text {
+      color: var(--accent-red);
+      font-weight: 800;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark-navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 40px;
+    }
+
+    footer strong {
+      color: var(--bright-yellow);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .policy-box,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Red Announcement Strip with Live Date, 12-Hr Time & Running Timer -->
+  <div class="top-bar">
+    <div><span class="badge">Since 1988</span> Authorized C.R.I. Pumps & Engineering Dealer — Medak</div>
+    <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+      <div id="topStatusBadge" class="status-pill status-open">
+        <span class="status-dot"></span>
+        <span id="topStatusText">OPEN NOW</span>
+        <span id="topCountdown" class="timer-chip">05:14:00</span>
+      </div>
+      <div id="topDateTime" style="font-size:0.82rem; color:#fff; background:rgba(0,0,0,0.22); padding:3px 10px; border-radius:4px;">
+        Wed, 09 Dec 2026 • 4:46:00 PM
+      </div>
+      <div>📞 <a href="tel:9392079056" style="color:#ffd200;text-decoration:none;">9392079056</a>, <a href="tel:8919200344" style="color:#ffd200;text-decoration:none;">8919200344</a></div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <h1>SRI LAXMI ENGG CENTRE</h1>
+        <span class="sub-brand telugu">శ్రీ లక్ష్మి ఇంజనీరింగ్ సెంటర్ • Since 1988</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#products">Pumps & Products</a></li>
+          <li><a href="#fixed-price">Fixed Price Policy</a></li>
+          <li><a href="#contact">Timings & Contact</a></li>
+          <li><a href="tel:9392079056" class="nav-cta">Call Now</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="max-width: 100%;">
+    <div class="hero-grid">
+      <div>
+        <div class="since-pill">★ TRUSTED IN MEDAK SINCE 1988 ★</div>
+        <h2>Sri Laxmi Engineering Centre</h2>
+        <div class="telugu-title telugu">శ్రీ లక్ష్మి ఇంజనీరింగ్ సెంటర్ — మెదక్</div>
+        <p>Your trusted destination at Shivaji Circle, MG Road, Medak for C.R.I. Pumps, Agricultural & Domestic Motors, Pipes, Cables, and Engineering Hardware.</p>
+
+        <div class="fixed-price-banner">
+          <h3>FIXED PRICE • 100% ORIGINAL</h3>
+          <p>No Bargain... No Extra Charge... Best Quality • Best Service • Guaranteed Price</p>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="tel:9392079056" class="btn btn-yellow">📞 Call 9392079056</a>
+          <a href="https://wa.me/919392079056?text=Hello%20Sri%20Laxmi%20Engineering%20Centre,%20I%20would%20like%20to%20enquire%20about%20pumps/products." target="_blank" class="btn btn-whatsapp">💬 WhatsApp Enquiry</a>
+        </div>
+      </div>
+
+      <!-- Storefront Image -->
+      <div class="hero-image-card">
+        <img src="https://i.supaimg.com/3d0d1c18-2f02-4d5d-992c-6b3ad6d21204/9893ed3a-3782-4ba0-81bc-235b00b98c2d.png" alt="Sri Laxmi Engineering Centre Storefront Medak - C.R.I. Pumps Fixed Price" />
+        <div class="image-caption">
+          <span>📍 Shivaji Circle, MG Road, Medak</span>
+          <span style="color:#d91c24;">Est. 1988</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Highlights -->
+  <div class="trust-strip">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <h4>Since 1988</h4>
+        <p>38+ Years of Customer Trust</p>
+      </div>
+      <div class="trust-item">
+        <h4>Fixed Price</h4>
+        <p>No Bargain, No Extra Charge</p>
+      </div>
+      <div class="trust-item">
+        <h4>100% Original</h4>
+        <p>Genuine C.R.I. & Branded Goods</p>
+      </div>
+      <div class="trust-item">
+        <h4>10 AM – 10 PM</h4>
+        <p>Mon–Sat (Sunday Closed)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <section id="products">
+    <div class="section-header">
+      <span>Our Range</span>
+      <h2>Pumps, Pipes & Engineering Solutions</h2>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All Products</button>
+      <button class="filter-btn" onclick="filterProducts('pumps', this)">C.R.I. Pumps</button>
+      <button class="filter-btn" onclick="filterProducts('pipes', this)">Pipes & Fittings</button>
+      <button class="filter-btn" onclick="filterProducts('electrical', this)">Panels & Cables</button>
+    </div>
+
+    <div class="products-grid" id="productGrid">
+      <div class="product-card" data-category="pumps">
+        <div>
+          <div class="tag-row">
+            <span class="cat-tag">C.R.I. Pumps</span>
+            <span class="fixed-tag">Fixed Price</span>
+          </div>
+          <h3>Borewell Submersible Pumps</h3>
+          <p>High-efficiency 4", 6", and 8" C.R.I. submersible pump sets built for deep agricultural and domestic borewells.</p>
+        </div>
+        <button class="inquire-btn" onclick="selectProduct('Borewell Submersible Pumps')">Check Fixed Price →</button>
+      </div>
+
+      <div class="product-card" data-category="pumps">
+        <div>
+          <div class="tag-row">
+            <span class="cat-tag">C.R.I. Pumps</span>
+            <span class="fixed-tag">Fixed Price</span>
+          </div>
+          <h3>Openwell & Monoblock Pumps</h3>
+          <p>Heavy-duty openwell submersible and centrifugal monoblock motors for farming, sumps, and overhead tanks.</p>
+        </div>
+        <button class="inquire-btn" onclick="selectProduct('Openwell & Monoblock Pumps')">Check Fixed Price →</button>
+      </div>
+
+      <div class="product-card" data-category="pumps">
+        <div>
+          <div class="tag-row">
+            <span class="cat-tag">Residential</span>
+            <span class="fixed-tag">Fixed Price</span>
+          </div>
+          <h3>Domestic & Pressure Booster Pumps</h3>
+          <p>Silent, energy-saving self-priming mini pumps and automatic pressure boosters for homes and apartments.</p>
+        </div>
+        <button class="inquire-btn" onclick="selectProduct('Domestic & Pressure Booster Pumps')">Check Fixed Price →</button>
+      </div>
+
+      <div class="product-card" data-category="pipes">
+        <div>
+          <div class="tag-row">
+            <span class="cat-tag">Pipes & Valves</span>
+            <span class="fixed-tag">100% Original</span>
+          </div>
+          <h3>HDPE, UPVC & Column Pipes</h3>
+          <p>ISI-certified agricultural HDPE coils, borewell column pipes, GI/CI valves, and leak-proof plumbing fittings.</p>
+        </div>
+        <button class="inquire-btn" onclick="selectProduct('HDPE, UPVC & Column Pipes')">Check Fixed Price →</button>
+      </div>
+
+      <div class="product-card" data-category="electrical">
+        <div>
+          <div class="tag-row">
+            <span class="cat-tag">Electricals</span>
+            <span class="fixed-tag">100% Original</span>
+          </div>
+          <h3>Control Panels & Auto Preventers</h3>
+          <p>Single-phase & three-phase motor starter panels, dry-run preventers, timers, and flat submersible cables.</p>
+        </div>
+        <button class="inquire-btn" onclick="selectProduct('Control Panels & Auto Preventers')">Check Fixed Price →</button>
+      </div>
+
+      <div class="product-card" data-category="pumps">
+        <div>
+          <div class="tag-row">
+            <span class="cat-tag">Solar Pumps</span>
+            <span class="fixed-tag">Guaranteed Price</span>
+          </div>
+          <h3>Solar Pumping Systems</h3>
+          <p>Reliable C.R.I. solar water pumping solutions for uninterrupted daytime agricultural irrigation.</p>
+        </div>
+        <button class="inquire-btn" onclick="selectProduct('Solar Pumping Systems')">Check Fixed Price →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fixed Price Guarantee Section -->
+  <section id="fixed-price">
+    <div class="policy-box">
+      <div>
+        <span style="color:#d91c24; font-weight:800; text-transform:uppercase; font-size:0.85rem;">Our Promise Since 1988</span>
+        <h2 style="font-size:1.85rem; margin:6px 0 12px; color:#0a192f;">Why Our Fixed Price Policy Benefits You</h2>
+        <p style="color:#475569;">At Sri Laxmi Engineering Centre, every customer gets the exact same fair, transparent, and honest rate—whether you are a first-time buyer or a regular contractor.</p>
+      </div>
+      <ul class="policy-list">
+        <li><span class="check-circle">✓</span> 100% Original Products with Official Warranty</li>
+        <li><span class="check-circle">✓</span> No Bargain Needed — Lowest Honest Rate Upfront</li>
+        <li><span class="check-circle">✓</span> No Hidden or Extra Charges on Billing</li>
+        <li><span class="check-circle">✓</span> Serving Medak Farmers & Homeowners Since 1988</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact & Quick Quote -->
+  <section id="contact">
+    <div class="section-header">
+      <span>Visit or Message Us</span>
+      <h2>Store Timings, Address & Instant Enquiry</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <h3 style="color:#0056b3;">Sri Laxmi Engineering Centre</h3>
+          <div id="cardStatusBadge" class="status-pill status-open" style="border:1px solid #cbd5e1;">
+            <span class="status-dot"></span>
+            <span id="cardStatusText">OPEN NOW</span>
+          </div>
+        </div>
+
+        <!-- Running 1-Second Live Countdown Timer -->
+        <div class="countdown-box">
+          <div>
+            <div class="cd-label" id="countdownLabel">Store closes at 10:00 PM (Remaining):</div>
+            <div style="font-size:0.82rem; color:#94a3b8; margin-top:2px;">
+              <span id="liveDate">Wed, 09 Dec 2026</span> • <span id="liveClock">4:46:00 PM</span> IST
+            </div>
+          </div>
+          <div class="cd-time" id="mainCountdown">05:14:00</div>
+        </div>
+
+        <div class="info-block">
+          <strong>📍 Shop Address</strong>
+          <p>Shivaji Circle, MG Road, Medak – 502110, Telangana</p>
+        </div>
+
+        <div class="info-block">
+          <strong>📞 Phone Numbers</strong>
+          <p><a href="tel:9392079056" style="color:#1e293b; font-weight:700;">+91 93920 79056</a> | <a href="tel:8919200344" style="color:#1e293b; font-weight:700;">+91 89192 00344</a></p>
+        </div>
+
+        <div class="info-block">
+          <strong>🕒 Store Timings (10:00 AM – 10:00 PM)</strong>
+          <table class="hours-table" id="hoursTable">
+            <tr data-day="1"><td>Monday</td><td>10:00 AM – 10:00 PM</td></tr>
+            <tr data-day="2"><td>Tuesday</td><td>10:00 AM – 10:00 PM</td></tr>
+            <tr data-day="3"><td>Wednesday</td><td>10:00 AM – 10:00 PM</td></tr>
+            <tr data-day="4"><td>Thursday</td><td>10:00 AM – 10:00 PM</td></tr>
+            <tr data-day="5"><td>Friday</td><td>10:00 AM – 10:00 PM</td></tr>
+            <tr data-day="6"><td>Saturday</td><td>10:00 AM – 10:00 PM</td></tr>
+            <tr data-day="0"><td>Sunday</td><td class="closed-text">Closed</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3 style="margin-bottom:14px;">Send Quick WhatsApp Quote Request</h3>
+        <form onsubmit="sendWhatsApp(event)">
+          <div class="form-group">
+            <label for="custName">Your Name</label>
+            <input type="text" id="custName" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="custPhone">Mobile Number</label>
+            <input type="tel" id="custPhone" placeholder="Enter your mobile number" required />
+          </div>
+          <div class="form-group">
+            <label for="productSelect">Product / Pump Requirement</label>
+            <input type="text" id="productSelect" placeholder="e.g., 1.5 HP Borewell Submersible Pump" required />
+          </div>
+          <div class="form-group">
+            <label for="custNotes">Additional Details (HP / Depth / Pipe Size)</label>
+            <textarea id="custNotes" rows="2" placeholder="Optional details..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-whatsapp" style="width:100%; justify-content:center;">Send Enquiry on WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>SRI LAXMI ENGINEERING CENTRE</strong> • <span class="telugu">శ్రీ లక్ష్మి ఇంజనీరింగ్ సెంటర్</span></p>
+    <p style="font-size:0.9rem; margin-top:6px;">Shivaji Circle, MG Road, Medak | Since 1988 | Fixed Price • 100% Original Products</p>
+    <p style="font-size:0.85rem; margin-top:8px; color:#94a3b8;">Timings: Mon–Sat 10:00 AM – 10:00 PM (Sunday Closed) | Cell: 9392079056, 8919200344</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    function pad(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    function formatDuration(totalSeconds) {
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+      return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    }
+
+    function format12HourTime(hours24, minutes, seconds) {
+      const period = hours24 >= 12 ? 'PM' : 'AM';
+      const hours12 = hours24 % 12 === 0 ? 12 : hours24 % 12;
+      return `${hours12}:${pad(minutes)}:${pad(seconds)} ${period}`;
+    }
+
+    // Live 1-second running clock & countdown timer (Mon–Sat: 10:00 AM – 10:00 PM IST, Sunday: Closed)
+    function updateRunningTimer() {
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      const ist = new Date(utc + 3600000 * 5.5);
+
+      const day = ist.getDay(); // 0 = Sun, 1 = Mon ... 3 = Wed ... 6 = Sat
+      const dateNum = pad(ist.getDate());
+      const monthName = MONTHS[ist.getMonth()];
+      const year = ist.getFullYear();
+
+      const hours = ist.getHours();
+      const minutes = ist.getMinutes();
+      const seconds = ist.getSeconds();
+      const currentSeconds = hours * 3600 + minutes * 60 + seconds;
+
+      const openSeconds = 10 * 3600;  // 10:00:00 AM
+      const closeSeconds = 22 * 3600; // 10:00:00 PM (22:00:00)
+
+      const dateStr = `${DAYS[day]}, ${dateNum} ${monthName} ${year}`;
+      const clock12Str = format12HourTime(hours, minutes, seconds);
+
+      document.getElementById('topDateTime').textContent = `${dateStr} • ${clock12Str}`;
+      document.getElementById('liveDate').textContent = dateStr;
+      document.getElementById('liveClock').textContent = clock12Str;
+
+      const topBadge = document.getElementById('topStatusBadge');
+      const topText = document.getElementById('topStatusText');
+      const topCountdown = document.getElementById('topCountdown');
+      const cardBadge = document.getElementById('cardStatusBadge');
+      const cardText = document.getElementById('cardStatusText');
+      const countdownLabel = document.getElementById('countdownLabel');
+      const mainCountdown = document.getElementById('mainCountdown');
+
+      const isOpen = day !== 0 && currentSeconds >= openSeconds && currentSeconds < closeSeconds;
+
+      if (isOpen) {
+        const remainingSeconds = closeSeconds - currentSeconds;
+        const durationStr = formatDuration(remainingSeconds);
+
+        topBadge.className = 'status-pill status-open';
+        topText.textContent = 'OPEN NOW • Closes in';
+        topCountdown.textContent = durationStr;
+
+        cardBadge.className = 'status-pill status-open';
+        cardText.textContent = 'OPEN NOW';
+        countdownLabel.textContent = 'Store closes at 10:00 PM (Remaining):';
+        mainCountdown.textContent = durationStr;
+      } else {
+        topBadge.className = 'status-pill status-closed';
+        cardBadge.className = 'status-pill status-closed';
+        cardText.textContent = 'CLOSED';
+
+        let secondsUntilOpen = 0;
+        let openDayLabel = 'Today';
+
+        if (day === 0) {
+          secondsUntilOpen = (24 * 3600 - currentSeconds) + openSeconds;
+          openDayLabel = 'Monday 10:00 AM';
+        } else if (currentSeconds < openSeconds) {
+          secondsUntilOpen = openSeconds - currentSeconds;
+          openDayLabel = 'Today 10:00 AM';
+        } else if (day === 6) {
+          secondsUntilOpen = (24 * 3600 - currentSeconds) + (24 * 3600) + openSeconds;
+          openDayLabel = 'Monday 10:00 AM';
+        } else {
+          secondsUntilOpen = (24 * 3600 - currentSeconds) + openSeconds;
+          openDayLabel = 'Tomorrow 10:00 AM';
+        }
+
+        const durationStr = formatDuration(secondsUntilOpen);
+        topText.textContent = 'CLOSED • Opens in';
+        topCountdown.textContent = durationStr;
+        countdownLabel.textContent = `Opens ${openDayLabel} (Countdown):`;
+        mainCountdown.textContent = durationStr;
+      }
+
+      // Highlight today's row (Wednesday = 3)
+      document.querySelectorAll('#hoursTable tr').forEach(row => {
+        row.classList.toggle('today-row', Number(row.dataset.day) === day);
+      });
+    }
+
+    updateRunningTimer();
+    setInterval(updateRunningTimer, 1000);
+
+    // Filter products by category
+    function filterProducts(category, btnElement) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      const cards = document.querySelectorAll('.product-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Auto-fill product in form and scroll to contact section
+    function selectProduct(productName) {
+      const input = document.getElementById('productSelect');
+      input.value = productName;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      input.focus();
+    }
+
+    // Send enquiry directly to shop WhatsApp (9392079056)
+    function sendWhatsApp(event) {
+      event.preventDefault();
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const product = document.getElementById('productSelect').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+
+      const message =
+        `Hello Sri Laxmi Engineering Centre (Medak),%0A` +
+        `*Name:* ${encodeURIComponent(name)}%0A` +
+        `*Phone:* ${encodeURIComponent(phone)}%0A` +
+        `*Requirement:* ${encodeURIComponent(product)}%0A` +
+        (notes ? `*Details:* ${encodeURIComponent(notes)}` : '');
+
+      window.open(`https://wa.me/919392079056?text=${message}`, '_blank');
+    }
+  </script>
+</body>
+</html>
+
